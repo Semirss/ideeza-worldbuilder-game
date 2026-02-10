@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Ideeza WorldBuilder</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="bg-gray-900 text-white overflow-hidden select-none">
+    
+    <!-- Game Canvas -->
+    <canvas id="world-canvas" class="absolute inset-0 z-0 cursor-move"></canvas>
+
+    <!-- HUD (Heads Up Display) -->
+    <div id="hud" class="absolute top-4 left-4 z-10 flex gap-4 pointer-events-none hidden">
+      <div class="bg-gray-800/80 backdrop-blur p-3 rounded-lg border border-gray-700 pointer-events-auto">
+        <p class="text-sm text-gray-400">User</p>
+        <p id="hud-username" class="font-bold text-brand-accent">Guest</p>
+        <button id="logout-btn" class="text-xs text-red-400 hover:text-red-300 mt-1 underline">Logout</button>
+      </div>
+      
+      <div class="bg-gray-800/80 backdrop-blur p-3 rounded-lg border border-gray-700 pointer-events-auto flex gap-2">
+        <button id="zoom-in" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded text-xl font-bold">+</button>
+        <button id="zoom-out" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded text-xl font-bold">-</button>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
+      <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 shadow-2xl w-full max-w-md">
+        <h1 class="text-3xl font-bold mb-2 text-center bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Ideeza WorldBuilder</h1>
+        <p class="text-gray-400 text-center mb-6">Enter a username to join the infinite grid.</p>
+        
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1">Username</label>
+            <input type="text" id="username" required class="w-full bg-gray-900 border border-gray-700 rounded px-4 py-2 focus:ring-2 focus:ring-brand-accent focus:outline-none" placeholder="architect_01">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1">Password (Simple ID)</label>
+            <input type="password" id="password" required class="w-full bg-gray-900 border border-gray-700 rounded px-4 py-2 focus:ring-2 focus:ring-brand-accent focus:outline-none" placeholder="••••••">
+          </div>
+          <button type="submit" class="w-full bg-brand-accent hover:bg-blue-600 text-white font-bold py-3 rounded transition-all">
+            Enter World
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="absolute inset-0 z-40 flex items-center justify-center bg-black/60 hidden">
+      <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-2xl w-full max-w-sm relative">
+        <button id="close-upload" class="absolute top-4 right-4 text-gray-400 hover:text-white">&times;</button>
+        
+        <h2 class="text-xl font-bold mb-4">Place Image</h2>
+        <p class="text-gray-400 text-sm mb-4">Coordinates: <span id="upload-coords" class="font-mono text-brand-accent">0, 0</span></p>
+        
+        <form id="upload-form" class="space-y-4">
+          <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center hover:border-brand-accent transition-colors cursor-pointer relative">
+            <input type="file" id="file-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" required>
+            <p id="file-label" class="text-gray-400 text-sm">Click or Drag Image Here</p>
+          </div>
+          
+          <button type="submit" id="upload-btn" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-2 rounded transition-all">
+            Place Tile
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
